@@ -1,0 +1,142 @@
+/* WHITE EDITION — a unified white canvas with navy type and restrained yellow accents */
+body.horizontal-site.theme-white {
+  --bg: #ffffff;
+  --paper: #ffffff;
+  --ink: #1c2b50;
+  --muted: #70798c;
+  --line: #cfd3dc;
+  --line-soft: #e7e9ee;
+  --navy: #1d2c53;
+  --yellow: #e8d27c;
+  --shadow: 0 18px 48px rgba(28, 43, 80, .09);
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--bg);
+}
+body.horizontal-site.theme-white .site-header {
+  background: rgba(255, 255, 255, .94);
+  border-color: var(--line);
+}
+body.horizontal-site.theme-white .header-inner { border-color: var(--line); }
+body.horizontal-site.theme-white .panel,
+body.horizontal-site.theme-white .home-panel,
+body.horizontal-site.theme-white .about-panel,
+body.horizontal-site.theme-white .skills-panel,
+body.horizontal-site.theme-white .projects-panel,
+body.horizontal-site.theme-white .contact-panel { background: #fff; }
+body.horizontal-site.theme-white .experience-card,
+body.horizontal-site.theme-white .skill-card { background: #fff; border-color: var(--line-soft); }
+body.horizontal-site.theme-white .contact-panel { color: var(--ink); }
+body.horizontal-site.theme-white .contact-panel .section-kicker { color: var(--muted); }
+body.horizontal-site.theme-white .contact-panel .section-kicker span { color: var(--navy); }
+body.horizontal-site.theme-white .contact-overline { color: var(--muted); }
+body.horizontal-site.theme-white .contact-inner h2 { color: var(--navy); }
+body.horizontal-site.theme-white .contact-copy,
+body.horizontal-site.theme-white .contact-links { color: var(--muted); }
+body.horizontal-site.theme-white .contact-email { color: var(--navy); border-color: var(--line); }
+body.horizontal-site.theme-white .contact-email span { color: #b08c26; }
+body.horizontal-site.theme-white .contact-bottom {
+  color: var(--muted);
+  border-color: var(--line);
+}
+body.horizontal-site.theme-white .contact-mark { color: rgba(29, 44, 83, .045); }
+body.horizontal-site.theme-white .contact-panel .panel-hint { color: var(--muted); }
+body.horizontal-site.theme-white .contact-panel .panel-hint i { background: var(--line); }
+body.horizontal-site.theme-white .page-controls { color: var(--ink); }
+body.horizontal-site.theme-white .page-count { color: var(--muted); }
+body.horizontal-site.theme-white .page-count b { color: var(--ink); }
+body.horizontal-site.theme-white .page-controls button { color: var(--ink); border-color: var(--line); }
+body.horizontal-site.theme-white .page-controls button:hover:not(:disabled) {
+  color: #fff;
+  border-color: var(--navy);
+  background: var(--navy);
+}
+body.horizontal-site.theme-white.contact-active .site-header {
+  background: rgba(255, 255, 255, .96);
+  border-color: var(--line);
+}
+body.horizontal-site.theme-white.contact-active .brand,
+body.horizontal-site.theme-white.contact-active .nav a { color: var(--navy); }
+body.horizontal-site.theme-white.contact-active .nav a::after { background: var(--yellow); }
+body.horizontal-site.theme-white.contact-active .menu-btn span { background: var(--navy); }
+body.horizontal-site.theme-white.contact-active .page-controls,
+body.horizontal-site.theme-white.contact-active .page-count,
+body.horizontal-site.theme-white.contact-active .page-controls button { color: var(--ink); }
+body.horizontal-site.theme-white.contact-active .page-count b { color: var(--ink); }
+body.horizontal-site.theme-white.contact-active .page-controls button { border-color: var(--line); }
+body.horizontal-site.theme-white .skip-link { color: #fff; background: var(--navy); }
+@media (max-width: 760px) {
+  body.horizontal-site.theme-white .nav { background: #fff; border-color: var(--line); }
+  body.horizontal-site.theme-white .menu-btn span { background: var(--ink); }
+}
+
+
+/* DARK MODE — available from the header toggle; white remains the default. */
+:root[data-theme="dark"] body.horizontal-site.theme-white {
+  --bg: #111a2b;
+  --paper: #18243a;
+  --ink: #edf1f8;
+  --muted: #aab5c8;
+  --line: #45536d;
+  --line-soft: #303f59;
+  --navy: #e8edf7;
+  --yellow: #e8d27c;
+  --shadow: 0 18px 48px rgba(0, 0, 0, .28);
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--bg);
+}
+:root[data-theme="dark"] body.horizontal-site.theme-white .site-header {
+  background: rgba(17, 26, 43, .94);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] body.horizontal-site.theme-white .header-inner { border-color: var(--line); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .panel,
+:root[data-theme="dark"] body.horizontal-site.theme-white .home-panel,
+:root[data-theme="dark"] body.horizontal-site.theme-white .about-panel,
+:root[data-theme="dark"] body.horizontal-site.theme-white .skills-panel,
+:root[data-theme="dark"] body.horizontal-site.theme-white .projects-panel { background: var(--bg); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .experience-card,
+:root[data-theme="dark"] body.horizontal-site.theme-white .skill-card { background: var(--paper); border-color: var(--line-soft); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .project-thumb { background: var(--paper); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-panel {
+  color: var(--ink);
+  background: #17243d;
+}
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-panel .section-kicker,
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-overline,
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-copy,
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-links { color: var(--muted); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-panel .section-kicker span { color: var(--yellow); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-inner h2 { color: var(--ink); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-email { color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-email span { color: var(--yellow); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-bottom { color: rgba(237, 241, 248, .48); border-color: rgba(237, 241, 248, .2); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-mark { color: rgba(237, 241, 248, .045); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-panel .panel-hint { color: rgba(237, 241, 248, .54); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .contact-panel .panel-hint i { background: rgba(237, 241, 248, .3); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .page-controls { color: var(--ink); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .page-count { color: var(--muted); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .page-count b { color: var(--ink); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .page-controls button { color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .page-controls button:hover:not(:disabled) { color: #111a2b; border-color: var(--yellow); background: var(--yellow); }
+:root[data-theme="dark"] body.horizontal-site.theme-white.contact-active .site-header { background: rgba(23, 36, 61, .96); border-color: rgba(237, 241, 248, .2); }
+:root[data-theme="dark"] body.horizontal-site.theme-white.contact-active .brand,
+:root[data-theme="dark"] body.horizontal-site.theme-white.contact-active .nav a { color: var(--ink); }
+:root[data-theme="dark"] body.horizontal-site.theme-white.contact-active .menu-btn span { background: var(--ink); }
+:root[data-theme="dark"] body.horizontal-site.theme-white .skip-link { color: #111a2b; background: var(--yellow); }
+@media (max-width: 760px) {
+  :root[data-theme="dark"] body.horizontal-site.theme-white .nav { background: var(--bg); border-color: var(--line); }
+}
+
+/* DARK MODE — keep project thumbnail number and arrow controls on brand navy
+   instead of the light neutral --navy token used for dark-mode typography. */
+:root[data-theme="dark"] body.horizontal-site.theme-white .project-thumb > span,
+:root[data-theme="dark"] body.horizontal-site.theme-white .project-thumb > b {
+  color: #ffffff;
+  background: #1d2c53;
+  border: 1px solid rgba(255, 255, 255, .16);
+}
+:root[data-theme="dark"] body.horizontal-site.theme-white .project-thumb > b:hover {
+  background: #263b70;
+}

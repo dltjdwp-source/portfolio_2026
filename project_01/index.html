@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>울산파인교</title>
+    <link href="css/reset.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link rel="shortcut icon" href="img/U.png">
+</head>
+<body>
+    <div id="wrap">
+        <!-- 헤더 -->
+        <header id="header">
+            <div class="h_in">
+                <h1 class="logo">
+                    <a href="#">울산파인교</a>
+                </h1>
+
+                <nav class="gnb" aria-label="주 메뉴">
+                    <ul>
+                        <li><a href="#best">울산에는</a></li>
+                        <li><a href="#weather">지역</a></li>
+                        <li><a href="#thema">여행준비</a></li>
+                        <li><a href="#board">여행이야기</a></li>
+                    </ul>
+                </nav>
+
+                <div class="utill">
+                    <ul>
+                        <li class="h_languag">
+                            <button type="button" class="lang_toggle" aria-expanded="false" aria-haspopup="true">
+                                <span>Language</span>
+                                <span class="languag_down" aria-hidden="true"></span>
+                            </button>
+                            <ul class="lang_dropdown">
+                                <li><a href="#" class="active">한국어</a></li>
+                                <li><a href="#">English</a></li>
+                                <li><a href="#">日本語</a></li>
+                                <li><a href="#">中文</a></li>
+                            </ul>
+                        </li>
+                        <li class="h_search_open">
+                            <button type="button" class="search_btn" aria-label="검색 열기" aria-expanded="false">검색</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 모바일 우측 버튼 (검색 + 햄버거) -->
+                <div class="m_header_btns">
+                    <button type="button" class="m_search_btn search_btn" aria-label="검색 열기" aria-expanded="false">검색</button>
+                    <button type="button" class="m_menu_btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div><!-- .h_in -->
+
+            <!-- 통합 검색바 -->
+            <div class="search_panel" id="searchPanel" aria-hidden="true">
+                <div class="search_panel_in">
+                    <form class="search_form" action="#" method="get">
+                        <label for="siteSearch" class="sr_only">검색어 입력</label>
+                        <input type="search" id="siteSearch" placeholder="울산 관광지, 축제, 여행 코스를 검색해 보세요">
+                        <button type="submit" class="search_submit">검색</button>
+                        <button type="button" class="search_close" aria-label="검색 닫기">&times;</button>
+                    </form>
+                </div>
+            </div>
+        </header><!-- #header -->
+
+        <!-- 모바일 슬라이드 메뉴 -->
+        <div class="m_nav_dim" id="mobileNavDim"></div>
+        <aside class="m_nav" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true">
+            <div class="m_nav_head">
+                <span class="m_nav_logo">울산파인교</span>
+                <button type="button" class="m_nav_close" aria-label="메뉴 닫기">&times;</button>
+            </div>
+            <nav class="m_gnb">
+                <ul>
+                    <li><a href="#best">울산에는</a></li>
+                    <li><a href="#weather">지역</a></li>
+                    <li><a href="#thema">여행준비</a></li>
+                    <li><a href="#board">여행이야기</a></li>
+                </ul>
+            </nav>
+            <div class="m_nav_lang">
+                <button type="button" class="m_lang_toggle" aria-expanded="false" aria-haspopup="true">
+                    <span>Language</span>
+                    <span class="languag_down" aria-hidden="true"></span>
+                </button>
+                <div class="m_lang_list">
+                    <a href="#" class="active">한국어</a>
+                    <a href="#">English</a>
+                    <a href="#">日本語</a>
+                    <a href="#">中文</a>
+                </div>
+            </div>
+        </aside>
+
+        <main id="container">
+            <!-- 메인 비주얼 -->
+            <section class="ms_img" aria-label="메인 배너">
+                <a href="#">
+                    <img src="img/ulsan_main.png" alt="울산메인이미지">
+                </a>
+            </section>
+
+            <!-- 본문1: 지역별 날씨 -->
+            <section class="weather_wrap" id="weather" aria-label="울산 지역별 날씨">
+                <div class="weather_head">
+                    <div class="weather_icon">
+                        <button type="button" class="weather_L" aria-label="이전 날씨">이전으로</button>
+                        <button type="button" class="weather_play" aria-label="자동 재생">재생</button>
+                        <button type="button" class="weather_R" aria-label="다음 날씨">다음으로</button>
+                    </div>
+                </div>
+                <div class="weather">
+                    <ul class="h_scroll_track">
+                        <li class="weather_01">
+                            <a href="#">
+                                <div class="weather_img_01">
+                                    <img src="img/weather1.png" alt="남구 대표 이미지">
+                                </div>
+                                <div class="weather_txt">
+                                    <div class="weather_local">
+                                        <h2>남구</h2>
+                                        <span class="weather_img_02"><img src="img/fine.png" alt="맑음"></span>
+                                    </div>
+                                    <p>미세먼지<span>좋음</span></p>
+                                    <p>강수확률<span>0%</span></p>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="weather_02">
+                            <a href="#">
+                                <div class="weather_img_01">
+                                    <img src="img/weather2.png" alt="북구 대표 이미지">
+                                </div>
+                                <div class="weather_txt">
+                                    <div class="weather_local">
+                                        <h2>북구</h2>
+                                        <span class="weather_img_02"><img src="img/rain.png" alt="비"></span>
+                                    </div>
+                                    <p>미세먼지<span>좋음</span></p>
+                                    <p>강수확률<span>100%</span></p>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="weather_03">
+                            <a href="#">
+                                <div class="weather_img_01">
+                                    <img src="img/weather3.png" alt="중구 대표 이미지">
+                                </div>
+                                <div class="weather_txt">
+                                    <div class="weather_local">
+                                        <h2>중구</h2>
+                                        <span class="weather_img_02"><img src="img/cloud.png" alt="구름"></span>
+                                    </div>
+                                    <p>미세먼지<span>나쁨</span></p>
+                                    <p>강수확률<span>0%</span></p>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="weather_04">
+                            <a href="#">
+                                <div class="weather_img_01">
+                                    <img src="img/weather4.png" alt="동구 대표 이미지">
+                                </div>
+                                <div class="weather_txt">
+                                    <div class="weather_local">
+                                        <h2>동구</h2>
+                                        <span class="weather_img_02"><img src="img/snow.png" alt="눈"></span>
+                                    </div>
+                                    <p>미세먼지<span>좋음</span></p>
+                                    <p>강수확률<span>0%</span></p>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="weather_05">
+                            <a href="#">
+                                <div class="weather_img_01">
+                                    <img src="img/weather5.png" alt="울주군 대표 이미지">
+                                </div>
+                                <div class="weather_txt">
+                                    <div class="weather_local">
+                                        <h2>울주군</h2>
+                                        <span class="weather_img_02"><img src="img/fine.png" alt="맑음"></span>
+                                    </div>
+                                    <p>미세먼지<span>좋음</span></p>
+                                    <p>강수확률<span>0%</span></p>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div><!-- .weather -->
+            </section><!-- .weather_wrap -->
+
+            <!-- 본문2: 베스트 울산관광 -->
+            <section class="best_ulsan" id="best">
+                <div class="best_ulsan_list">
+                    <h2 class="sec_title">베스트 울산관광</h2>
+                    <div class="best_ulsan_photo">
+                        <ul class="h_scroll_track">
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_01.png" alt="간절곶">
+                                    </div>
+                                    <p>간절곶</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_02.png" alt="태화강 국가정원과 십리대숲">
+                                    </div>
+                                    <p>태화강 국가정원과 심리대숲</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_03.png" alt="태화루">
+                                    </div>
+                                    <p>태화루</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_04.png" alt="울산대공원">
+                                    </div>
+                                    <p>울산대공원</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_05.png" alt="대왕암">
+                                    </div>
+                                    <p>대왕암</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_06.png" alt="슬도">
+                                    </div>
+                                    <p>슬도</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_07.png" alt="진하해수욕장">
+                                    </div>
+                                    <p>진하해수욕장</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_08.png" alt="장생포 고래문화마을">
+                                    </div>
+                                    <p>장생포 고래문화마을</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_09.png" alt="울산대교 전망대">
+                                    </div>
+                                    <p>울산대교 전망대</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <div class="card_thumb">
+                                        <img src="img/best_10.png" alt="옹기마을">
+                                    </div>
+                                    <p>옹기마을</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><!-- .best_ulsan_photo -->
+                </div><!-- .best_ulsan_list -->
+            </section><!-- .best_ulsan -->
+
+            <!-- 본문3: 울산테마여행 -->
+            <section class="ulsan_Thema" id="thema">
+                <div class="ulsan_Thema_title">
+                    <h2 class="sec_title">쏙쏙! 뽑은 울산테마여행</h2>
+                </div>
+                <ul class="ulsan_Thema_list h_scroll_track">
+                    <li class="thema_card ulsan_Thema_photo">
+                        <a href="#">
+                            <p class="ulsan_Thema_txt1">알짜배기 울산여정</p>
+                            <span class="ulsan_Thema_txt2">찾아보기</span>
+                        </a>
+                    </li>
+                    <li class="thema_card ulsan_Thema_photo_01">
+                        <a href="#">
+                            <p class="ulsan_Thema_txt1">체험여행</p>
+                            <span class="ulsan_Thema_txt2">떠나보기</span>
+                        </a>
+                    </li>
+                    <li class="thema_card ulsan_Thema_photo_02">
+                        <a href="#">
+                            <p class="ulsan_Thema_txt1">자연과함께</p>
+                            <span class="ulsan_Thema_txt2">떠나보기</span>
+                        </a>
+                    </li>
+                    <li class="thema_card ulsan_Thema_photo_03">
+                        <a href="#">
+                            <p class="ulsan_Thema_txt1">먹거리탐험</p>
+                            <span class="ulsan_Thema_txt2">떠나보기</span>
+                        </a>
+                    </li>
+                    <li class="thema_card ulsan_Thema_photo_04">
+                        <a href="#">
+                            <p class="ulsan_Thema_txt1">역사와문화</p>
+                            <span class="ulsan_Thema_txt2">떠나보기</span>
+                        </a>
+                    </li>
+                </ul>
+            </section><!-- .ulsan_Thema -->
+
+            <!-- 본문4: 이달의 축제&공연 -->
+            <section class="ulsan_festival" id="festival">
+                <div class="ulsan_festival_in">
+                    <div class="ulsan_festival_title">
+                        <h2 class="sec_title">이달의 축제&amp;공연</h2>
+                    </div>
+
+                    <div class="ulsan_festival_slider">
+                        <div class="ulsan_festival_list">
+                            <ul class="h_scroll_track">
+                                <li>
+                                    <a href="#">
+                                        <div class="ulsan_festival_img">
+                                            <img src="img/festival_01.png" alt="울산대공원 빛축제">
+                                        </div>
+                                        <p class="ulsan_festival_txt01">축제</p>
+                                        <p class="ulsan_festival_txt02">울산대공원 빛축제</p>
+                                        <p class="ulsan_festival_txt03">2026.12.20 ~ 2027.01.27</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="ulsan_festival_img">
+                                            <img src="img/festival_02.jfif" alt="울산국제영화제">
+                                        </div>
+                                        <p class="ulsan_festival_txt01">축제</p>
+                                        <p class="ulsan_festival_txt02">울산국제영화제</p>
+                                        <p class="ulsan_festival_txt03">2026.12.17 ~ 2026.12.21</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="ulsan_festival_img">
+                                            <img src="img/festival_03.png" alt="판">
+                                        </div>
+                                        <p class="ulsan_festival_txt01">공연</p>
+                                        <p class="ulsan_festival_txt02">판</p>
+                                        <p class="ulsan_festival_txt03">2026.12.16 ~ 2026.12.16</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="ulsan_festival_img">
+                                            <img src="img/festival_04.jpg" alt="크리스마스 오라토리오">
+                                        </div>
+                                        <p class="ulsan_festival_txt01">공연</p>
+                                        <p class="ulsan_festival_txt02">크리스마스 오라토리오</p>
+                                        <p class="ulsan_festival_txt03">2026.12.09 ~ 2026.12.09</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="ulsan_festival_img">
+                                            <img src="img/festival_05.jpg" alt="박혜미의 라비앙로즈">
+                                        </div>
+                                        <p class="ulsan_festival_txt01">공연</p>
+                                        <p class="ulsan_festival_txt02">박혜미의 라비앙로즈</p>
+                                        <p class="ulsan_festival_txt03">2026.12.17 ~ 2026.12.17</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="ulsan_festival_img">
+                                            <img src="img/festival_06.jpg" alt="불꽃으로 피어나는">
+                                        </div>
+                                        <p class="ulsan_festival_txt01">공연</p>
+                                        <p class="ulsan_festival_txt02">불꽃으로 피어나는...</p>
+                                        <p class="ulsan_festival_txt03">2026.12.13 ~ 2026.12.13</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="ulsan_festival_img">
+                                            <img src="img/festival_07.jpg" alt="크리스마스 콘서트">
+                                        </div>
+                                        <p class="ulsan_festival_txt01">공연</p>
+                                        <p class="ulsan_festival_txt02">크리스마스 콘서트...</p>
+                                        <p class="ulsan_festival_txt03">2026.12.23 ~ 2020.12.23</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div><!-- .ulsan_festival_list -->
+
+                        <div class="ulsan_festival_btn">
+                            <button type="button" class="festival_prev" aria-label="이전 축제">이전으로</button>
+                            <button type="button" class="festival_next" aria-label="다음 축제">다음으로</button>
+                        </div>
+                    </div><!-- .ulsan_festival_slider -->
+                </div>
+            </section><!-- .ulsan_festival -->
+
+            <!-- 본문5: 공지사항 & 여행후기 -->
+            <section class="ulsan_Board" id="board">
+                <div class="ulsan_Board_list">
+                    <div class="ulsan_Board_text_01">
+                        <h2>공지사항</h2>
+                        <div class="bb"></div>
+                        <div class="ulsan_Board_txt">
+                            <ul>
+                                <li>
+                                    <a href="#">
+                                        <p>· 2026 울산관광포털 울산파인교 만족도 조사 &lt;나에게 울산은?&gt;</p>
+                                        <span>2026.12.21</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 울산주거 울산주소 갖기 운동</p>
+                                        <span>2026.07.21</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 「코로나 시대, 편안하고 안전한 여름휴가 대책」 국민 행동수칙 홍보</p>
+                                        <span>2026.06.15</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 해오름동맹도시 한 번에 한 주 살기 1차 참가자 모집공고</p>
+                                        <span>2026.06.12</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 「여행자 플랫폼 운영」사업 보조사업자 모집 공고</p>
+                                        <span>2026.05.21</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div><!-- .ulsan_Board_text_01 -->
+
+                    <div class="ulsan_Board_text_02">
+                        <h2>여행후기</h2>
+                        <div class="bb"></div>
+                        <div class="ulsan_Board_txt">
+                            <ul>
+                                <li>
+                                    <a href="#">
+                                        <p>· 반구대 암각화 엄청 멋지네요</p>
+                                        <span>2026.12.31</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 십리대숲은 꼭 가보세요!</p>
+                                        <span>2026.07.21</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 울산대공원 빛축제 후기</p>
+                                        <span>2026.06.19</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 태화강 생태역사문화 대장정 참가</p>
+                                        <span>2026.06.12</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <p>· 울산시티투어여행기</p>
+                                        <span>2026.05.26</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div><!-- .ulsan_Board_text_02 -->
+                </div><!-- .ulsan_Board_list -->
+            </section><!-- .ulsan_Board -->
+
+            <div class="border" role="separator"></div>
+
+            <!-- 본문6: 관련 기관 배너 -->
+            <section class="ulsan_organ" aria-label="관련 기관">
+                <div class="ulsan_organ_btn">
+                    <button type="button" class="ulsan_btn_L" aria-label="이전 기관">
+                        <img src="img/ft_L.png" alt="이전으로">
+                    </button>
+                    <button type="button" class="ulsan_btn_P" aria-label="재생 및 정지">
+                        <img src="img/ft_p.png" alt="재생정지">
+                    </button>
+                    <button type="button" class="ulsan_btn_R" aria-label="다음 기관">
+                        <img src="img/ft_R.png" alt="다음으로">
+                    </button>
+                </div>
+                <div class="ulsan_organ_list">
+                    <ul class="h_scroll_track">
+                        <li><a href="#"><img src="img/us_01.png" alt="울산광역시"></a></li>
+                        <li><a href="#"><img src="img/us_02.png" alt="도시경관기록"></a></li>
+                        <li><a href="#"><img src="img/us_03.png" alt="관광울주"></a></li>
+                        <li><a href="#"><img src="img/us_04.png" alt="남구관광"></a></li>
+                        <li><a href="#"><img src="img/us_05.png" alt="동구관광"></a></li>
+                        <li><a href="#"><img src="img/us_06.png" alt="북구관광"></a></li>
+                        <li><a href="#"><img src="img/us_07.png" alt="중구관광"></a></li>
+                        <li><a href="#"><img src="img/us_08.png" alt="울산전시컨벤션센터"></a></li>
+                    </ul>
+                </div>
+            </section><!-- .ulsan_organ -->
+        </main><!-- #container -->
+
+        <!-- 푸터 -->
+        <footer id="footer">
+            <div class="f_b">
+                <div class="f_bb">
+                    <div class="f_text_list">
+                        <p class="f_text01"><a href="#">개인정보처리방침</a></p>
+                        <p class="f_text02"><a href="#">저작권 정책</a></p>
+                        <p><a href="#">홈페이지개선 의견</a></p>
+                    </div>
+                    <div class="f_sns_list">
+                        <ul>
+                            <li><a href="#" aria-label="페이스북">페이스북</a></li>
+                            <li><a href="#" aria-label="인스타그램">인스타그램</a></li>
+                            <li><a href="#" aria-label="유튜브">유튜브</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="f_c">
+                <div class="f_cc">
+                    <div class="f_logo">푸터 울산파인교</div>
+                    <address class="f_address">
+                        <p>
+                            우 44675 울산광역시 남구 중앙로 201 (신정동) 대표전화(052) 120<br>
+                            Copyright ⓒ 2026 Ulsan Metropolitan City All rights reserved.<br>
+                            본 사이트의 모든 내용들은 울산광역시의 허락없이 무단복제가 불가합니다.
+                        </p>
+                    </address>
+                    <div class="web_acc">과학기술정보통신부 웹접근성 인증</div>
+                </div>
+            </div>
+        </footer>
+    </div><!-- #wrap -->
+
+    <script src="js/main.js"></script>
+</body>
+</html>

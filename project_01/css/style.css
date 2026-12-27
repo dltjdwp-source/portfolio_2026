@@ -1,0 +1,1560 @@
+@charset "utf-8";
+
+/* =========================================================
+   기본 공통 / 데스크탑 (1025px 이상)
+   ========================================================= */
+#wrap {
+    position: relative;
+    width: 100%;
+    min-width: 320px;
+}
+
+.sec_title {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    color: #121212;
+    margin-bottom: 52px;
+    word-break: keep-all;
+}
+
+/* 가로 스크롤 트랙 공통 스타일 */
+.h_scroll_track {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.h_scroll_track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.h_scroll_track::-webkit-scrollbar-track {
+    background: #ececec;
+    border-radius: 3px;
+}
+
+.h_scroll_track::-webkit-scrollbar-thumb {
+    background: #b8c6d1;
+    border-radius: 3px;
+}
+
+.h_scroll_track::-webkit-scrollbar-thumb:hover {
+    background: #0075bf;
+}
+
+/* ---------------- 헤더 ---------------- */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.h_in {
+    position: relative;
+    width: 100%;
+    max-width: 1751px;
+    height: 90px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo a {
+    display: block;
+    width: 145px;
+    height: 30px;
+    background: url(../img/ulsan_logo.png) no-repeat center / contain;
+    text-indent: -99999px;
+    overflow: hidden;
+}
+
+.gnb ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(32px, 5vw, 138px);
+}
+
+.gnb li a {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.gnb li a:hover {
+    color: #0075bf;
+}
+
+.utill > ul {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.h_languag {
+    position: relative;
+}
+
+.lang_toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px 0 14px;
+    border: 1px solid #dce3ea;
+    border-radius: 18px;
+    background-color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    color: #222;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang_toggle:hover,
+.h_languag.open .lang_toggle {
+    border-color: #0075bf;
+    background-color: #f4f9fd;
+    color: #0075bf;
+}
+
+.languag_down {
+    display: block;
+    width: 18px;
+    height: 18px;
+    background: url(../img/languag_down.png) no-repeat center / 22px 22px;
+    transition: transform 0.25s ease;
+}
+
+.h_languag.open .languag_down {
+    transform: rotate(180deg);
+}
+
+.h_languag .lang_dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    display: block;
+    min-width: 124px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #dce3ea;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.h_languag.open .lang_dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.h_languag .lang_dropdown li + li {
+    margin-top: 2px;
+}
+
+.h_languag .lang_dropdown li a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    text-align: center;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.h_languag .lang_dropdown li a:hover {
+    background-color: #f0f7fc;
+    color: #0075bf;
+}
+
+.h_languag .lang_dropdown li a.active {
+    background-color: #e6f2fa;
+    color: #0075bf;
+    font-weight: 700;
+}
+
+.h_search_open .search_btn,
+.m_search_btn {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background: url(../img/m-srhIcon.png) no-repeat center / 22px 22px;
+    text-indent: -99999px;
+    overflow: hidden;
+}
+
+/* 모바일 헤더 버튼 (데스크탑/태블릿 숨김) */
+.m_header_btns {
+    display: none;
+    align-items: center;
+    gap: 16px;
+}
+
+.m_menu_btn {
+    position: relative;
+    width: 28px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.m_menu_btn span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: #121212;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* 통합 검색바 */
+.search_panel {
+    display: none;
+    border-top: 1px solid #eee;
+    background: #f8fafc;
+}
+
+.search_panel.open {
+    display: block;
+}
+
+.search_panel_in {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 20px;
+}
+
+.search_form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search_form input {
+    flex: 1;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #cfd8e3;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 15px;
+}
+
+.search_form input:focus {
+    outline: none;
+    border-color: #0075bf;
+}
+
+.search_submit {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 6px;
+    background: #0075bf;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.search_close {
+    width: 38px;
+    height: 44px;
+    font-size: 26px;
+    color: #555;
+    line-height: 1;
+}
+
+/* 모바일 드로어 메뉴 (데스크탑 기본 숨김) */
+.m_nav_dim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 200;
+}
+
+.m_nav_dim.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.m_nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(300px, 82vw);
+    height: 100vh;
+    height: 100dvh;
+    background: #fff;
+    z-index: 210;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.m_nav.open {
+    transform: translateX(0);
+}
+
+.m_nav_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.m_nav_logo {
+    display: block;
+    width: 116px;
+    height: 24px;
+    background: url(../img/ulsan_logo.png) no-repeat left center / contain;
+    text-indent: -99999px;
+    overflow: hidden;
+}
+
+.m_nav_close {
+    font-size: 32px;
+    line-height: 1;
+    color: #222;
+    padding: 4px;
+}
+
+.m_gnb ul {
+    padding: 8px 0;
+}
+
+.m_gnb li {
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.m_gnb li a {
+    display: block;
+    padding: 16px 22px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #121212;
+}
+
+.m_gnb li a:hover {
+    color: #0075bf;
+    background: #f5f9fc;
+}
+
+.m_nav_lang {
+    margin-top: auto;
+    padding: 16px 22px 24px;
+    background: #f8fafc;
+    border-top: 1px solid #eee;
+}
+
+.m_lang_toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.m_nav_lang.open .m_lang_toggle {
+    border-color: #0075bf;
+    color: #0075bf;
+}
+
+.m_nav_lang.open .languag_down {
+    transform: rotate(180deg);
+}
+
+.m_lang_list {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.m_nav_lang.open .m_lang_list {
+    display: grid;
+}
+
+.m_lang_list a {
+    display: block;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 13px;
+    border: 1px solid #d9e1e8;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+}
+
+.m_lang_list a.active {
+    border-color: #0075bf;
+    background: #0075bf;
+    color: #fff;
+    font-weight: 700;
+}
+
+body.nav_open {
+    overflow: hidden;
+}
+
+/* ---------------- 메인 비주얼 ---------------- */
+.ms_img {
+    position: relative;
+    width: 100%;
+    height: clamp(360px, 37.3vw, 715px);
+    overflow: hidden;
+    background-color: #e9f2f9;
+}
+
+.ms_img a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ms_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ---------------- 본문1: 날씨 ---------------- */
+.weather_wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 56px 20px 0;
+}
+
+.weather ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.weather li {
+    flex: 0 0 auto;
+}
+
+.weather li a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.weather li a:hover {
+    background-color: #f4f8fb;
+}
+
+.weather_img_01 {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.weather_img_01 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.weather_local {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.weather_txt h2 {
+    font-size: 26px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #121212;
+    white-space: nowrap;
+}
+
+.weather_img_02 {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.weather_img_02 img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.weather_txt p {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+}
+
+.weather_txt span {
+    font-weight: 400;
+    margin-left: 8px;
+    color: #333;
+}
+
+.weather_head {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+.weather_icon {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.weather_L,
+.weather_play,
+.weather_R {
+    width: 30px;
+    height: 30px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px 24px;
+    text-indent: -99999px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.weather_L:hover,
+.weather_play:hover,
+.weather_R:hover {
+    background-color: #f0f4f8;
+}
+
+.weather_L,
+.weather_R {
+    background-image: url(../img/L.png);
+}
+
+.weather_play {
+    background-image: url(../img/play.png);
+}
+
+.weather_play.is_playing {
+    opacity: 0.55;
+}
+
+.weather_R {
+    transform: rotate(180deg);
+}
+
+/* ---------------- 본문2: 베스트 울산관광 ---------------- */
+.best_ulsan {
+    width: 100%;
+    max-width: 1260px;
+    margin: 130px auto 0;
+    padding: 0 20px;
+}
+
+.best_ulsan_photo ul {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 44px 20px;
+}
+
+.best_ulsan_photo li a {
+    display: block;
+}
+
+.best_ulsan_photo .card_thumb {
+    width: 100%;
+    aspect-ratio: 228 / 257;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #f2f2f2;
+}
+
+.best_ulsan_photo .card_thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.best_ulsan_photo li a:hover .card_thumb img {
+    transform: scale(1.05);
+}
+
+.best_ulsan_photo a p {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #000;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+/* ---------------- 본문3: 쏙쏙! 뽑은 울산테마여행 ---------------- */
+.ulsan_Thema {
+    width: 100%;
+    max-width: 1260px;
+    margin: 130px auto 0;
+    padding: 0 20px;
+}
+
+.ulsan_Thema_list {
+    display: grid;
+    grid-template-columns: 561fr 320fr 320fr;
+    grid-template-rows: 213px 213px;
+    gap: 10px;
+}
+
+.thema_card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.thema_card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    transition: background-color 0.25s ease;
+}
+
+.thema_card:hover::before {
+    background: rgba(0, 0, 0, 0.42);
+}
+
+.thema_card a {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+.ulsan_Thema_photo {
+    grid-row: 1 / 3;
+    background-image: url(../img/ulsan_Thema_01.png);
+}
+
+.ulsan_Thema_photo_01 {
+    background-image: url(../img/ulsan_Thema_02.png);
+}
+
+.ulsan_Thema_photo_02 {
+    background-image: url(../img/ulsan_Thema_03.png);
+}
+
+.ulsan_Thema_photo_03 {
+    background-image: url(../img/ulsan_Thema_04.png);
+}
+
+.ulsan_Thema_photo_04 {
+    background-image: url(../img/ulsan_Thema_05.png);
+}
+
+.ulsan_Thema_txt1 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ulsan_Thema_txt2 {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 132px;
+    height: 40px;
+    border: 1px solid #fff;
+    background-color: rgba(0, 0, 0, 0.48);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.thema_card:hover .ulsan_Thema_txt2 {
+    background-color: #0075bf;
+    border-color: #0075bf;
+}
+
+/* ---------------- 본문4: 이달의 축제&공연 ---------------- */
+.ulsan_festival {
+    position: relative;
+    width: 100%;
+    margin-top: 140px;
+    padding: 80px 0 88px;
+    background-color: #eeeeee;
+}
+
+.ulsan_festival_in {
+    position: relative;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.ulsan_festival_slider {
+    position: relative;
+    padding: 0 56px;
+}
+
+.ulsan_festival_list ul {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+}
+
+.ulsan_festival_list li {
+    flex: 0 0 251px;
+    scroll-snap-align: start;
+}
+
+.ulsan_festival_list a {
+    display: block;
+}
+
+.ulsan_festival_img {
+    width: 100%;
+    aspect-ratio: 251 / 301;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #ddd;
+}
+
+.ulsan_festival_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.ulsan_festival_list a:hover .ulsan_festival_img img {
+    transform: scale(1.04);
+}
+
+.ulsan_festival_txt01 {
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #0075bf;
+}
+
+.ulsan_festival_txt02 {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ulsan_festival_txt03 {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.festival_prev,
+.festival_next {
+    position: absolute;
+    top: 118px;
+    width: 56px;
+    height: 56px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    text-indent: -99999px;
+    overflow: hidden;
+    z-index: 5;
+    opacity: 0.9;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.festival_prev:hover,
+.festival_next:hover {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+.festival_prev {
+    left: 0;
+    background-image: url(../img/ulsan_festival_btn_L.png);
+}
+
+.festival_next {
+    right: 0;
+    background-image: url(../img/ulsan_festival_btn_R.png);
+}
+
+/* ---------------- 본문5: 공지사항 & 여행후기 ---------------- */
+.ulsan_Board {
+    width: 100%;
+    max-width: 1260px;
+    margin: 96px auto;
+    padding: 0 20px;
+}
+
+.ulsan_Board_list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px;
+}
+
+.ulsan_Board_text_01,
+.ulsan_Board_text_02 {
+    border-bottom: 1px solid #777;
+    padding-bottom: 20px;
+    min-width: 0;
+}
+
+.ulsan_Board_text_01 h2,
+.ulsan_Board_text_02 h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: #121212;
+}
+
+.bb {
+    border-top: 2px solid #444;
+}
+
+.ulsan_Board_txt ul {
+    padding-top: 8px;
+}
+
+.ulsan_Board_txt li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 0;
+    transition: color 0.2s ease;
+}
+
+.ulsan_Board_txt li a:hover p {
+    color: #0075bf;
+}
+
+.ulsan_Board_txt p {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ulsan_Board_txt span {
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #898989;
+}
+
+/* ---------------- 경계선 ---------------- */
+.border {
+    width: calc(100% - 40px);
+    max-width: 1220px;
+    height: 1px;
+    margin: 0 auto 28px;
+    background-color: #ccc;
+}
+
+/* ---------------- 본문6: 관련 기관 배너 ---------------- */
+.ulsan_organ {
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.ulsan_organ_btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.ulsan_organ_btn button {
+    width: 33px;
+    height: 33px;
+}
+
+.ulsan_organ_btn button.is_paused {
+    opacity: 0.5;
+}
+
+.ulsan_organ_btn img {
+    width: 33px;
+    height: 33px;
+}
+
+.ulsan_organ_list {
+    flex: 1;
+    min-width: 0;
+}
+
+.ulsan_organ_list ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    overflow-x: auto;
+    padding: 4px 0 8px;
+}
+
+.ulsan_organ_list li {
+    flex: 0 0 auto;
+}
+
+.ulsan_organ_list a {
+    display: flex;
+    align-items: center;
+    height: 41px;
+}
+
+.ulsan_organ_list img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* ---------------- 푸터 ---------------- */
+.f_b {
+    background-color: #0075bf;
+}
+
+.f_bb {
+    max-width: 1260px;
+    min-height: 65px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.f_text_list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.f_text_list p a {
+    font-size: 15px;
+    color: #fff;
+}
+
+.f_text01::after,
+.f_text02::after {
+    content: "|";
+    margin: 0 18px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.f_sns_list ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.f_sns_list li a {
+    display: block;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    text-indent: -99999px;
+    overflow: hidden;
+}
+
+.f_sns_list li:nth-child(1) a {
+    width: 15px;
+    height: 26px;
+    background-image: url(../img/facebook.png);
+}
+
+.f_sns_list li:nth-child(2) a {
+    width: 26px;
+    height: 26px;
+    background-image: url(../img/instargrame.png);
+}
+
+.f_sns_list li:nth-child(3) a {
+    width: 28px;
+    height: 20px;
+    background-image: url(../img/youtube.png);
+}
+
+.f_c {
+    background-color: #fff;
+}
+
+.f_cc {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 56px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+}
+
+.f_logo {
+    flex-shrink: 0;
+    width: 207px;
+    height: 43px;
+    background: url(../img/ulsan_logo_small.png) no-repeat left center / contain;
+    text-indent: -99999px;
+    overflow: hidden;
+}
+
+.f_address {
+    flex: 1;
+}
+
+.f_address p {
+    font-size: 15px;
+    color: #222;
+    line-height: 1.9;
+    word-break: keep-all;
+}
+
+.web_acc {
+    flex-shrink: 0;
+    width: 134px;
+    height: 88px;
+    background: url(../img/web_acc.png) no-repeat center / contain;
+    text-indent: -99999px;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   태블릿 (1024px 이하)
+   ========================================================= */
+@media (max-width: 1024px) {
+    .sec_title {
+        font-size: 38px;
+        margin-bottom: 36px;
+    }
+
+    /* 헤더 */
+    .h_in {
+        height: 74px;
+        padding: 0 24px;
+    }
+
+    .logo a {
+        width: 130px;
+        height: 27px;
+    }
+
+    .gnb ul {
+        gap: 28px;
+    }
+
+    .gnb li a {
+        font-size: 18px;
+    }
+
+    .utill > ul {
+        gap: 14px;
+    }
+
+    /* 메인 비주얼 */
+    .ms_img {
+        height: 420px;
+    }
+
+    /* 날씨 카드: 가로 스크롤 */
+    .weather_wrap {
+        padding-top: 40px;
+    }
+
+    .weather ul {
+        justify-content: flex-start;
+        gap: 16px;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+    }
+
+    .weather li {
+        flex: 0 0 225px;
+        scroll-snap-align: start;
+    }
+
+    .weather li a {
+        background: #f8fafc;
+        border: 1px solid #e6edf3;
+        padding: 14px 16px;
+    }
+
+    .weather_img_01 {
+        width: 64px;
+        height: 64px;
+    }
+
+    .weather_txt h2 {
+        font-size: 22px;
+    }
+
+    /* 베스트 울산관광 카드: 가로 스크롤 */
+    .best_ulsan {
+        margin-top: 88px;
+    }
+
+    .best_ulsan_photo ul {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 14px;
+    }
+
+    .best_ulsan_photo li {
+        flex: 0 0 215px;
+        scroll-snap-align: start;
+    }
+
+    .best_ulsan_photo a p {
+        font-size: 16px;
+        margin-top: 12px;
+    }
+
+    /* 울산테마여행 카드: 가로 스크롤 */
+    .ulsan_Thema {
+        margin-top: 88px;
+    }
+
+    .ulsan_Thema_list {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 14px;
+    }
+
+    .thema_card,
+    .ulsan_Thema_photo {
+        grid-row: auto;
+        flex: 0 0 300px;
+        height: 220px;
+        scroll-snap-align: start;
+    }
+
+    .ulsan_Thema_txt1 {
+        font-size: 21px;
+    }
+
+    /* 이달의 축제&공연: 가로 스크롤 */
+    .ulsan_festival {
+        margin-top: 88px;
+        padding: 64px 0 68px;
+    }
+
+    .ulsan_festival_slider {
+        padding: 0 44px;
+    }
+
+    .ulsan_festival_list li {
+        flex: 0 0 220px;
+    }
+
+    .festival_prev,
+    .festival_next {
+        width: 40px;
+        height: 40px;
+        top: 112px;
+    }
+
+    .ulsan_festival_txt02 {
+        font-size: 18px;
+    }
+
+    /* 공지사항 & 여행후기 */
+    .ulsan_Board {
+        margin: 72px auto;
+    }
+
+    .ulsan_Board_list {
+        gap: 32px;
+    }
+
+    .ulsan_Board_text_01 h2,
+    .ulsan_Board_text_02 h2 {
+        font-size: 21px;
+    }
+
+    .ulsan_Board_txt p {
+        font-size: 15px;
+    }
+
+    /* 푸터 */
+    .f_cc {
+        padding: 40px 20px;
+        gap: 24px;
+    }
+
+    .f_logo {
+        width: 170px;
+        height: 36px;
+    }
+
+    .f_address p {
+        font-size: 14px;
+    }
+
+    .web_acc {
+        width: 110px;
+        height: 72px;
+    }
+}
+
+
+/* =========================================================
+   모바일 (767px 이하)
+   ========================================================= */
+@media (max-width: 767px) {
+    .sec_title {
+        font-size: 26px;
+        margin-bottom: 24px;
+    }
+
+    /* 헤더: 햄버거 버튼 표시 */
+    .h_in {
+        height: 60px;
+        padding: 0 16px;
+    }
+
+    .logo a {
+        width: 118px;
+        height: 24px;
+    }
+
+    .gnb,
+    .utill {
+        display: none;
+    }
+
+    .m_header_btns {
+        display: flex;
+    }
+
+    .search_panel_in {
+        padding: 12px 16px;
+    }
+
+    .search_form input {
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .search_submit {
+        height: 40px;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    /* 메인 비주얼 */
+    .ms_img {
+        height: 250px;
+    }
+
+    /* 날씨 카드: 가로 스크롤 */
+    .weather_wrap {
+        padding: 28px 16px 0;
+    }
+
+    .weather_head {
+        display: none;
+    }
+
+    .weather ul {
+        gap: 12px;
+    }
+
+    .weather li {
+        flex: 0 0 195px;
+    }
+
+    .weather li a {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .weather_img_01 {
+        width: 54px;
+        height: 54px;
+    }
+
+    .weather_txt h2 {
+        font-size: 18px;
+    }
+
+    .weather_img_02 img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .weather_txt p {
+        font-size: 11px;
+        line-height: 16px;
+    }
+
+    /* 베스트 울산관광 카드: 가로 스크롤 */
+    .best_ulsan {
+        margin-top: 56px;
+        padding: 0 16px;
+    }
+
+    .best_ulsan_photo ul {
+        gap: 12px;
+    }
+
+    .best_ulsan_photo li {
+        flex: 0 0 168px;
+    }
+
+    .best_ulsan_photo a p {
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    /* 울산테마여행 카드: 가로 스크롤 */
+    .ulsan_Thema {
+        margin-top: 56px;
+        padding: 0 16px;
+    }
+
+    .ulsan_Thema_list {
+        gap: 12px;
+    }
+
+    .thema_card,
+    .ulsan_Thema_photo {
+        flex: 0 0 245px;
+        height: 185px;
+    }
+
+    .ulsan_Thema_txt1 {
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .ulsan_Thema_txt2 {
+        width: 110px;
+        height: 34px;
+        font-size: 13px;
+    }
+
+    /* 이달의 축제&공연: 가로 스크롤 */
+    .ulsan_festival {
+        margin-top: 56px;
+        padding: 48px 0 52px;
+    }
+
+    .ulsan_festival_in {
+        padding: 0 16px;
+    }
+
+    .ulsan_festival_slider {
+        padding: 0;
+    }
+
+    .ulsan_festival_btn {
+        display: none;
+    }
+
+    .ulsan_festival_list ul {
+        gap: 14px;
+    }
+
+    .ulsan_festival_list li {
+        flex: 0 0 195px;
+    }
+
+    .ulsan_festival_txt01 {
+        margin-top: 12px;
+        font-size: 13px;
+    }
+
+    .ulsan_festival_txt02 {
+        margin-top: 4px;
+        font-size: 16px;
+    }
+
+    .ulsan_festival_txt03 {
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+    /* 공지사항 & 여행후기: 1열 세로 배치 */
+    .ulsan_Board {
+        margin: 52px auto;
+        padding: 0 16px;
+    }
+
+    .ulsan_Board_list {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .ulsan_Board_text_01 h2,
+    .ulsan_Board_text_02 h2 {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .ulsan_Board_txt li a {
+        padding: 10px 0;
+        gap: 10px;
+    }
+
+    .ulsan_Board_txt p {
+        font-size: 14px;
+    }
+
+    .ulsan_Board_txt span {
+        font-size: 12px;
+    }
+
+    .border {
+        width: calc(100% - 32px);
+        margin-bottom: 20px;
+    }
+
+    /* 관련 기관 */
+    .ulsan_organ {
+        padding: 0 16px;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .ulsan_organ_btn button,
+    .ulsan_organ_btn img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .ulsan_organ_list ul {
+        gap: 18px;
+    }
+
+    .ulsan_organ_list img {
+        height: 32px;
+    }
+
+    /* 푸터 */
+    .f_bb {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 18px 16px;
+        gap: 14px;
+    }
+
+    .f_text_list {
+        justify-content: center;
+        row-gap: 6px;
+    }
+
+    .f_text_list p a {
+        font-size: 13px;
+    }
+
+    .f_text01::after,
+    .f_text02::after {
+        margin: 0 10px;
+    }
+
+    .f_sns_list ul {
+        gap: 24px;
+    }
+
+    .f_cc {
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 16px 40px;
+        gap: 20px;
+    }
+
+    .f_logo {
+        width: 150px;
+        height: 32px;
+        background-position: center;
+    }
+
+    .f_address p {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .web_acc {
+        width: 100px;
+        height: 66px;
+    }
+}
